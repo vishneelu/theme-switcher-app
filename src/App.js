@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import logo from "./logo.svg";
+import "./App.css";
+import ThemeContext from "./ThemeContext";
+import { useEffect, useState } from "react";
+import ThemeButton from "./ThemeButton";
 
 function App() {
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+
+  useEffect(()=>{
+    document.body.className = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme])
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      <div className="app">
+      <h1>Theme Switcher App</h1>
+      <ThemeButton/>
+      </div>
+    </ThemeContext.Provider>
   );
 }
 
